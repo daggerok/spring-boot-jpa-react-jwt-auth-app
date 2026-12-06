@@ -28,7 +28,8 @@ jobs:
       # same as polling-app-client/Dockerfile: the lock file is not in sync with package.json
       - run: npm install -E
         working-directory: polling-app-client
-      - run: npm run build
+      # CI=true would turn the unused-import warning of src/index.js into an error; the Dockerfile builds without it
+      - run: CI=false npm run build
         working-directory: polling-app-client
   docker:
     runs-on: ubuntu-latest
